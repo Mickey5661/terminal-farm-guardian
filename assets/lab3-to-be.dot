@@ -1,0 +1,20 @@
+digraph tobe {
+graph [bgcolor="white", pad=.28, ranksep=.38,nodesep=.28,fontname="DejaVu Sans",fontsize=16,label="TO-BE: защита при одиночном отказе",labelloc=t];
+node [shape=box,style="rounded,filled",fillcolor="#EAE4F5",color="#6B4E9A",fontname="DejaVu Sans",fontsize=12,margin=".15,.09"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#5F6471",arrowsize=.7];
+start [shape=circle,label="",width=.15,fixedsize=true,fillcolor="#2A2542"];
+incident [label="Отказ узла RDSH"];
+detect [label="Исключить узел, перейти\nв режим защиты"];
+retry [label="Новые и повторные запросы"];
+test [label="Проверить остаточную мощность\nCPU/RAM и темп допуска"];
+safe [shape=diamond,label="Допуск безопасен?",fillcolor="#FFF4D8",color="#A67628"];
+accept [label="Разрешить новую сессию",fillcolor="#DDF3E9",color="#217766"];
+wait [label="Отложить с тайм-аутом\nили отказать",fillcolor="#FCE6EA",color="#A84053"];
+log [label="Подтвердить действие и записать причину"];
+stable [shape=diamond,label="Ферма стабилизировалась\nи резерв восстановлен?",fillcolor="#FFF4D8",color="#A67628"];
+recover [label="Постепенно восстановить допуск",fillcolor="#DDF3E9",color="#217766"];
+end [shape=doublecircle,label="",width=.18,fixedsize=true,fillcolor="#2A2542"];
+start->incident->detect->retry->test->safe;
+safe->accept [label="да"];safe->wait [label="нет"]; accept->log; wait->log;
+log->stable;stable->retry [label="нет"];stable->recover [label="да"];recover->end;
+}
