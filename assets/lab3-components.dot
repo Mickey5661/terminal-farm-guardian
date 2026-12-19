@@ -1,0 +1,24 @@
+digraph components {
+graph [rankdir=TB, bgcolor="white", pad=.25, nodesep=.44, ranksep=.55, fontname="DejaVu Sans", fontsize=18, label="Компоненты проектируемого контроллера", labelloc=t];
+node [shape=component, style="filled", fillcolor="#EAE4F5", color="#6B4E9A", fontname="DejaVu Sans", fontsize=12, margin=".16,.10"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#5F6471", arrowsize=.75];
+admin [shape=box, label="Администратор / наблюдатель"];
+ui [label="Веб-панель / API\nFastAPI • проверка роли"];
+monitor [label="Мониторинг\nCPU / RAM / сессии / статус"];
+controller [label="Контроллер\nоценка, N−1, допуск, темп", fillcolor="#DDF3E9",color="#217766"];
+adapter [label="Исполнительный адаптер\nсписок разрешённых узлов"];
+storage [shape=cylinder,label="SQLite\nснимки / решения / действия"];
+subgraph cluster_stand {label="Стенд / RDS"; fontname="DejaVu Sans"; style=rounded; color="#AAB0BD"; farm [shape=box,label="Узлы RDSH /\nконтейнерные исполнители"]; broker [shape=box,label="Брокер RDS /\nсимулятор"];}
+admin -> ui [label="просмотр / настройка"];
+ui -> controller [label="политика"];
+controller -> ui [label="состояние"];
+monitor -> controller [label="снимок"];
+controller -> adapter [label="ограничение"];
+adapter -> controller [label="статус"];
+controller -> storage [label="запись"];
+ui -> storage [label="чтение"];
+farm -> monitor [label="телеметрия"];
+adapter -> broker [label="исполнение"];
+broker -> farm [label="новые сессии"];
+{rank=same; monitor;controller;adapter;}
+}

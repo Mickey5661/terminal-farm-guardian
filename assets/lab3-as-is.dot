@@ -1,0 +1,15 @@
+digraph asis {
+graph [bgcolor="white", pad=.28, ranksep=.40, nodesep=.28,fontname="DejaVu Sans",fontsize=16,label="AS-IS: базовая балансировка без нового контроллера",labelloc=t];
+node [shape=box,style="rounded,filled",fillcolor="#EAE4F5",color="#6B4E9A",fontname="DejaVu Sans",fontsize=12,margin=".15,.09"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#5F6471",arrowsize=.7];
+start [shape=circle,label="",width=.15,fixedsize=true,fillcolor="#2A2542"];
+incident [label="Отказ узла RDSH",fillcolor="#FCE6EA",color="#A84053"];
+retry [label="Новые и повторные запросы"];
+broker [label="Брокер выбирает доступный узел\nпо базовой политике"];
+overload [shape=diamond,label="Спрос превышает\nбезопасную мощность?",fillcolor="#FFF4D8",color="#A67628"];
+ok [label="Обслуживание сессий",fillcolor="#DDF3E9",color="#217766"];
+bad [label="Рост задержки и ошибок\nвозможна вторичная перегрузка",fillcolor="#FCE6EA",color="#A84053"];
+end [shape=doublecircle,label="",width=.18,fixedsize=true,fillcolor="#2A2542"];
+start->incident->retry->broker->overload;
+overload->ok [label="нет"]; overload->bad [label="да"]; bad->retry [label="новые повторы"]; ok->end;
+}

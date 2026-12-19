@@ -1,0 +1,23 @@
+digraph ER {
+graph [rankdir=TB,bgcolor="white",pad=.25,ranksep=.65,nodesep=.5,fontname="DejaVu Sans",fontsize=16,label="Логическая ER-модель данных",labelloc=t];
+node [shape=record,style=filled,fillcolor="#F0ECF8",color="#6B4E9A",fontname="DejaVu Sans",fontsize=11,margin=".12,.08"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#5F6471",dir=none,labeldistance=1.5];
+run [label="{Run|run_id PK\l scenario\l seed\l config_json\l}"];
+node1 [label="{Node|node_id PK\l capacity_cpu\l capacity_ram\l}"];
+batch [label="{SnapshotBatch|batch_id PK\l run_id FK\l measured_at\l}"];
+snap [label="{Snapshot|snapshot_id PK\l batch_id FK\l node_id FK\l cpu, ram, sessions\l availability\l}"];
+req [label="{Request|request_id PK\l run_id FK\l arrival_time\l cpu, ram, duration\l}"];
+decision [label="{Decision|decision_id PK\l request_id FK\l batch_id FK\l node_id FK (nullable)\l policy_version\l type, reason\l}"];
+action [label="{Action|action_id PK\l decision_id FK\l command, status\l applied_at\l}"];
+run->batch [taillabel="1",headlabel="0..N"];
+run->req [taillabel="1",headlabel="0..N"];
+batch->snap [taillabel="1",headlabel="1..N"];
+node1->snap [taillabel="1",headlabel="0..N"];
+req->decision [taillabel="1",headlabel="0..N"];
+batch->decision [taillabel="1",headlabel="0..N"];
+node1->decision [taillabel="0..1",headlabel="0..N"];
+decision->action [taillabel="1",headlabel="0..N"];
+{rank=same;run;node1;}
+{rank=same;batch;req;}
+{rank=same;snap;decision;}
+}

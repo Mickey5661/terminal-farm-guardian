@@ -1,0 +1,28 @@
+digraph activity {
+graph [bgcolor="white", pad=.25, ranksep=.33, nodesep=.27, fontname="DejaVu Sans", fontsize=16, label="Алгоритм допуска новой сессии (симулятор)",labelloc=t];
+node [shape=box, style="rounded,filled",fillcolor="#EAE4F5",color="#6B4E9A",fontname="DejaVu Sans",fontsize=11,margin=".13,.08"];
+edge [fontname="DejaVu Sans", fontsize=10,color="#5F6471",arrowsize=.7];
+start [shape=circle, label="", style=filled,fillcolor="#2A2542",width=.15,fixedsize=true];
+snap [label="Получить запрос и актуальный снимок\nИсключить недоступные и просроченные узлы"];
+fresh [shape=diamond,label="Есть допустимые\nкандидаты?",fillcolor="#FFF4D8",color="#A67628"];
+calc [label="Оценить CPU, RAM, обещанные ресурсы\nи адаптивный резерв"];
+local [shape=diamond,label="Условие ресурса\nвыполняется?",fillcolor="#FFF4D8",color="#A67628"];
+normal [shape=diamond,label="Штатный режим?",fillcolor="#FFF4D8",color="#A67628"];
+n1 [label="Проверить размещение при\nисключении каждого узла"];
+n1ok [shape=diamond,label="Все сценарии\nдопустимы?",fillcolor="#FFF4D8",color="#A67628"];
+rate [shape=diamond,label="Темп допуска\nне превышен?",fillcolor="#FFF4D8",color="#A67628"];
+next [label="Исключить кандидата"];
+remaining [shape=diamond,label="Есть другие\nкандидаты?",fillcolor="#FFF4D8",color="#A67628"];
+accept [label="Выбрать узел, зарезервировать\nресурсы и запросить запуск",fillcolor="#DDF3E9",color="#217766"];
+defer [label="Отложить с тайм-аутом\nили отклонить",fillcolor="#FCE6EA",color="#A84053"];
+log [label="Записать решение, причину\nи результат применения"];
+end [shape=doublecircle,label="",style=filled,fillcolor="#2A2542",width=.18,fixedsize=true];
+start -> snap -> fresh;
+fresh -> calc [label="да"]; fresh -> defer [label="нет"];
+calc -> local; local -> normal [label="да"]; local -> next [label="нет"];
+normal -> n1 [label="да"]; normal -> rate [label="нет"];
+n1 -> n1ok; n1ok -> accept [label="да"]; n1ok -> next [label="нет"];
+rate -> accept [label="да"]; rate -> defer [label="нет"];
+next -> remaining; remaining -> calc [label="да"]; remaining -> defer [label="нет"];
+accept -> log; defer -> log; log -> end;
+}
